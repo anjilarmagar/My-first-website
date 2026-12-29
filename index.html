@@ -629,8 +629,12 @@
         name: "Ultima Boom 141 ANC Earbuds",
         category: "Tech & Gadgets",
         price: 1999,
-        image: "",
-        gallery: [],
+        image: "https://gcdn.picsart.com/picsart-mcp/59ca3a57-8067-4a72-960a-220c7c8b80ec.jpg",
+        gallery: [
+          "https://gcdn.picsart.com/picsart-mcp/59ca3a57-8067-4a72-960a-220c7c8b80ec.jpg",
+          "https://gcdn.picsart.com/picsart-mcp/c878c53c-724d-4cc3-9906-7e41f8da4cde.jpg",
+          "https://gcdn.picsart.com/picsart-mcp/761b0abf-bb0d-470b-86e1-49902196e5c1.jpg"
+        ],
         colors: ["Black", "White"],
         selectedColor: "Black",
         link: "https://s.daraz.com.np/s.ZHSNh?cc"
@@ -731,14 +735,33 @@
         image.className = "product-image";
 
         if (product.image) {
+          const photos = Array.isArray(product.gallery) && product.gallery.length
+            ? product.gallery
+            : [product.image];
+          let photoIndex = 0;
           const img = document.createElement("img");
-          img.src = product.image;
-          img.alt = product.name;
+          img.src = photos[0];
+          img.alt = product.name + " product photo 1";
           img.loading = "lazy";
           img.style.width = "100%";
           img.style.height = "100%";
-          img.style.objectFit = "cover";
+          img.style.objectFit = "contain";
           image.appendChild(img);
+
+          if (photos.length > 1) {
+            image.style.position = "relative";
+            image.style.cursor = "pointer";
+            const photoCount = document.createElement("span");
+            photoCount.textContent = "1 / " + photos.length + " · Tap photo";
+            photoCount.style.cssText = "position:absolute;right:10px;bottom:10px;background:rgba(35,25,45,.72);color:white;padding:5px 9px;border-radius:14px;font-size:11px;";
+            image.appendChild(photoCount);
+            image.addEventListener("click", () => {
+              photoIndex = (photoIndex + 1) % photos.length;
+              img.src = photos[photoIndex];
+              img.alt = product.name + " product photo " + (photoIndex + 1);
+              photoCount.textContent = (photoIndex + 1) + " / " + photos.length + " · Tap photo";
+            });
+          }
         } else {
           image.textContent = "💜";
         }
