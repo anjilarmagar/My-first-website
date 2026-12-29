@@ -265,6 +265,32 @@
       padding: 17px;
     }
 
+    .product-colours {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 13px;
+      font-size: 12px;
+    }
+
+    .colour-choice {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 20px;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .colour-choice.active {
+      border-color: var(--dark-lavender);
+      background: var(--light-lavender);
+      color: var(--dark-lavender);
+      font-weight: 700;
+    }
+
     .product-category {
       color: var(--dark-lavender);
       font-size: 11px;
@@ -598,6 +624,16 @@
         price: 383,
         image: "a9e82bfd5568e399e01856d29ba0745b.jpg",
         link: "https://s.daraz.com.np/s.ZHVs4?cc"
+      },
+      {
+        name: "Ultima Boom 141 ANC Earbuds",
+        category: "Tech & Gadgets",
+        price: 1999,
+        image: "",
+        gallery: [],
+        colors: ["Black", "White"],
+        selectedColor: "Black",
+        link: "https://s.daraz.com.np/s.ZHSNh?cc"
       }
     ];
 
@@ -722,6 +758,32 @@
         price.textContent = Number.isFinite(product.price)
           ? formatNPR(product.price)
           : "Check current price";
+
+        if (Array.isArray(product.colors) && product.colors.length) {
+          const colourRow = document.createElement("div");
+          colourRow.className = "product-colours";
+          const colourLabel = document.createElement("span");
+          colourLabel.textContent = "Colour:";
+          colourRow.appendChild(colourLabel);
+          product.colors.forEach(colour => {
+            const choice = document.createElement("button");
+            choice.type = "button";
+            choice.className = "colour-choice" +
+              (product.selectedColor === colour ? " active" : "");
+            choice.textContent = colour;
+            choice.setAttribute("aria-pressed", product.selectedColor === colour ? "true" : "false");
+            choice.addEventListener("click", () => {
+              product.selectedColor = colour;
+              colourRow.querySelectorAll("button").forEach(button => {
+                const active = button.textContent === colour;
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", active ? "true" : "false");
+              });
+            });
+            colourRow.appendChild(choice);
+          });
+          info.appendChild(colourRow);
+        }
 
         const link = document.createElement("a");
         link.className = "shop-button";
