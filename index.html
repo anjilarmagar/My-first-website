@@ -546,89 +546,37 @@
   </footer>
 
   <script>
-    // ==========================================
-    // Brand name: Sajilo Shopping
-    // ==========================================
+    "use strict";
 
     const BRAND_NAME = "Sajilo Shopping";
-
     document.title = BRAND_NAME + " | Discover Your Next Favourite";
     document.getElementById("brandLogo").textContent = BRAND_NAME + " ✦";
     document.getElementById("footerLogo").textContent = BRAND_NAME + " ✦";
-    document.querySelector(".about-box p").textContent =
-      "Welcome to " + BRAND_NAME +
-      "! This is a place to discover interesting products, useful everyday essentials and lovely finds. We want to make finding your next favourite product easier.";
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-
-    // ==========================================
-    // 2. WEBSITE CATEGORIES
-    // ==========================================
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     const categories = [
-      {
-        name: "Beauty & Skincare",
-        icon: "🧴",
-        description: "Beauty and self-care finds"
-      },
-      {
-        name: "Fashion",
-        icon: "👗",
-        description: "Clothing and accessories"
-      },
-      {
-        name: "Tech & Gadgets",
-        icon: "🎧",
-        description: "Useful tech discoveries"
-      },
-      {
-        name: "Home & Decor",
-        icon: "🏡",
-        description: "Make your space lovely"
-      },
-      {
-        name: "Stationery",
-        icon: "📚",
-        description: "Cute and useful supplies"
-      },
-      {
-        name: "Everyday Essentials",
-        icon: "🛍️",
-        description: "Things for daily life"
-      }
+      { name: "Beauty & Skincare", icon: "🧴", description: "Beauty and self-care finds" },
+      { name: "Fashion", icon: "👗", description: "Clothing and accessories" },
+      { name: "Tech & Gadgets", icon: "🎧", description: "Useful tech discoveries" },
+      { name: "Home & Decor", icon: "🏡", description: "Make your space lovely" },
+      { name: "Stationery", icon: "📚", description: "Cute and useful supplies" },
+      { name: "Everyday Essentials", icon: "🛍️", description: "Things for daily life" }
     ];
-
-
-    // ==========================================
-    // 3. PRODUCTS
-    // Add real products and approved affiliate
-    // links here after your affiliate account
-    // has been accepted.
-    //
-    // Example:
-    // {
-    //   name: "Product name",
-    //   category: "Beauty & Skincare",
-    //   price: 1200,
-    //   image: "YOUR_IMAGE_URL",
-    //   link: "YOUR_APPROVED_AFFILIATE_LINK"
-    // }
-    // ==========================================
 
     const products = [
       {
         name: "Rechargeable 2 In 1 Eyebrow Trimmer & Facial Shaver",
         category: "Beauty & Skincare",
         price: 383,
-        image: "a9e82bfd5568e399e01856d29ba0745b.jpg",
-        link: "https://s.daraz.com.np/s.ZHVs4?cc"
+        originalPrice: 599,
+        image: "",
+        link: "https://s.daraz.com.np/s.ZHe3F?cc"
       },
       {
         name: "Ultima Boom 141 ANC Earbuds",
         category: "Tech & Gadgets",
         price: 1999,
+        originalPrice: 3499,
         image: "https://gcdn.picsart.com/picsart-mcp/59ca3a57-8067-4a72-960a-220c7c8b80ec.jpg",
         gallery: [
           "https://gcdn.picsart.com/picsart-mcp/59ca3a57-8067-4a72-960a-220c7c8b80ec.jpg",
@@ -639,260 +587,182 @@
         selectedColor: "Black",
         link: "https://s.daraz.com.np/s.ZHSNh?cc"
       },
-{
-  name: "Ultima Boost 20K Mini Powerbank",
-  category: "Tech & Gadgets",
-  price: 2999,
-  originalPrice: 7999,
-  description: "20,000 mAh capacity, 22.5W fast charging, built-in braided Type-C and Lightning cables, LED display, PD and QC 3.0 support.",
-  image: "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F22524008122025mjhTlQ.png&w=3840",
-  gallery: [
-    "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F22524008122025mjhTlQ.png&w=3840",
-    "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F11301408122025rXt7sY.png&w=3840",
-    "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F113022081220251m0qcK.png&w=3840"
-  ],
-  link: "https://s.daraz.com.np/s.ZHSs7?cc"
-},
-{
-  name: "One Step Hair Brush And Dryer",
-  description: "1000W Hair Volumizer, Styler, Straightener and Curler Comb",
-  category: "Beauty & Skincare",
-  originalPrice: 1375,
-  price: 865,
-  image: "https://gcdn.picsart.com/picsart-mcp/d0baf7ea-c032-4a2c-8e29-fd72427cf392.jpg",
-  gallery: ["https://gcdn.picsart.com/picsart-mcp/d0baf7ea-c032-4a2c-8e29-fd72427cf392.jpg"],
-  link: "https://s.daraz.com.np/s.ZHlGZ?cc"
-}
-    
+      {
+        name: "Ultima Boost 20K Mini Powerbank",
+        category: "Tech & Gadgets",
+        price: 2999,
+        originalPrice: 7999,
+        description: "20,000 mAh, 22.5W fast charging, built-in cables and LED display.",
+        image: "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F22524008122025mjhTlQ.png&w=3840",
+        gallery: [
+          "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F22524008122025mjhTlQ.png&w=3840",
+          "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F11301408122025rXt7sY.png&w=3840",
+          "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F113022081220251m0qcK.png&w=3840"
+        ],
+        link: "https://s.daraz.com.np/s.ZHSs7?cc"
+      },
+      {
+        name: "One Step Hair Brush And Dryer",
+        description: "1000W Hair Volumizer, Styler, Straightener and Curler Comb",
+        category: "Beauty & Skincare",
+        originalPrice: 1375,
+        price: 865,
+        image: "https://gcdn.picsart.com/picsart-mcp/d0baf7ea-c032-4a2c-8e29-fd72427cf392.jpg",
+        gallery: ["https://gcdn.picsart.com/picsart-mcp/d0baf7ea-c032-4a2c-8e29-fd72427cf392.jpg"],
+        link: "https://s.daraz.com.np/s.ZHlGZ?cc"
+      }
     ];
-
-
-    // ==========================================
-    // 4. DISPLAY CATEGORIES
-    // ==========================================
 
     const categoryGrid = document.getElementById("categoryGrid");
     const productGrid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
-
     let selectedCategory = "All";
 
+    function formatNPR(amount) {
+      return "Rs. " + Number(amount).toLocaleString("en-IN");
+    }
+
     function renderCategories(searchText = "") {
-      categoryGrid.innerHTML = "";
-
-      const filtered = categories.filter(category =>
-        category.name.toLowerCase().includes(searchText.toLowerCase())
-      );
-
-      if (filtered.length === 0) {
-        categoryGrid.innerHTML =
-          '<div class="empty-state"><strong>No categories found</strong>Try another search.</div>';
-        return;
-      }
-
+      categoryGrid.replaceChildren();
+      const term = searchText.trim().toLowerCase();
+      const filtered = categories.filter(c => c.name.toLowerCase().includes(term));
       filtered.forEach(category => {
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "category-card" +
-          (selectedCategory === category.name ? " active" : "");
-
-        const itemCount = products.filter(product => product.category === category.name).length;
-        card.innerHTML = `
-          <span class="category-icon">${category.icon}</span>
-          <h3>${category.name}</h3>
-          <p>${category.description}</p>
-          <small style="display:block;margin-top:7px;color:#7654c8;font-weight:600;">${itemCount} product${itemCount === 1 ? "" : "s"}</small>
-        `;
-
+        card.className = "category-card" + (selectedCategory === category.name ? " active" : "");
+        const count = products.filter(p => p.category === category.name).length;
+        card.innerHTML = '<span class="category-icon"></span><h3></h3><p></p><small style="display:block;margin-top:7px;color:#7654c8;font-weight:600"></small>';
+        card.querySelector(".category-icon").textContent = category.icon;
+        card.querySelector("h3").textContent = category.name;
+        card.querySelector("p").textContent = category.description;
+        card.querySelector("small").textContent = count + " product" + (count === 1 ? "" : "s");
         card.addEventListener("click", () => {
-          selectedCategory = selectedCategory === category.name
-            ? "All"
-            : category.name;
-
+          selectedCategory = selectedCategory === category.name ? "All" : category.name;
           renderCategories(searchInput.value);
           renderProducts();
           document.getElementById("products").scrollIntoView({ behavior: "smooth", block: "start" });
         });
-
         categoryGrid.appendChild(card);
       });
-    }
-
-
-    // ==========================================
-    // 5. DISPLAY PRODUCTS
-    // ==========================================
-
-    function formatNPR(price) {
-      return new Intl.NumberFormat("en-NP", {
-        style: "currency",
-        currency: "NPR",
-        maximumFractionDigits: 0
-      }).format(price);
+      if (!filtered.length) categoryGrid.innerHTML = '<div class="empty-state"><strong>No categories found</strong>Try another search.</div>';
     }
 
     function renderProducts() {
-      productGrid.innerHTML = "";
+      productGrid.replaceChildren();
       const heading = document.getElementById("productHeading");
       const subheading = document.getElementById("productSubheading");
       heading.textContent = selectedCategory === "All" ? "Our Latest Picks ✨" : selectedCategory + " Picks ✨";
       subheading.textContent = selectedCategory === "All" ? "Handpicked discoveries worth exploring." : "Products in this category.";
 
-      const visibleProducts = products.filter(product => {
-        const matchesCategory = selectedCategory === "All" ||
-          product.category === selectedCategory;
+      const term = searchInput.value.trim().toLowerCase();
+      const shown = products.filter(p =>
+        (selectedCategory === "All" || p.category === selectedCategory) &&
+        (!term || (p.name + " " + p.category).toLowerCase().includes(term))
+      );
 
-        const matchesSearch =
-          product.name.toLowerCase().includes(searchInput.value.toLowerCase()) ||
-          product.category.toLowerCase().includes(searchInput.value.toLowerCase());
-
-        return matchesCategory && matchesSearch;
-      });
-
-      if (visibleProducts.length === 0) {
-        productGrid.innerHTML = `
-          <div class="empty-state">
-            <strong>Our product picks are coming soon! 💜</strong>
-            We're preparing our first collection. Please check back soon.
-          </div>
-        `;
+      if (!shown.length) {
+        productGrid.innerHTML = '<div class="empty-state"><strong>No products found 💜</strong>Try another category or search.</div>';
         return;
       }
 
-      visibleProducts.forEach(product => {
+      shown.forEach(product => {
         const card = document.createElement("article");
         card.className = "product-card";
-
-        const image = document.createElement("div");
-        image.className = "product-image";
-
-        if (product.image) {
-          const photos = Array.isArray(product.gallery) && product.gallery.length
-            ? product.gallery
-            : [product.image];
-          let photoIndex = 0;
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
+        const photos = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : (product.image ? [product.image] : []);
+        if (photos.length) {
           const img = document.createElement("img");
           img.src = photos[0];
-          img.alt = product.name + " product photo 1";
+          img.alt = product.name;
           img.loading = "lazy";
-          img.style.width = "100%";
-          img.style.height = "100%";
-          img.style.objectFit = "contain";
-          image.appendChild(img);
-
+          img.style.cssText = "width:100%;height:100%;object-fit:contain";
+          img.onerror = () => { img.remove(); imageBox.textContent = "💜"; };
+          imageBox.appendChild(img);
           if (photos.length > 1) {
-            image.style.position = "relative";
-            image.style.cursor = "pointer";
-            const photoCount = document.createElement("span");
-            photoCount.textContent = "1 / " + photos.length + " · Tap photo";
-            photoCount.style.cssText = "position:absolute;right:10px;bottom:10px;background:rgba(35,25,45,.72);color:white;padding:5px 9px;border-radius:14px;font-size:11px;";
-            image.appendChild(photoCount);
-            image.addEventListener("click", () => {
-              photoIndex = (photoIndex + 1) % photos.length;
-              img.src = photos[photoIndex];
-              img.alt = product.name + " product photo " + (photoIndex + 1);
-              photoCount.textContent = (photoIndex + 1) + " / " + photos.length + " · Tap photo";
+            let index = 0;
+            imageBox.style.cursor = "pointer";
+            imageBox.addEventListener("click", () => {
+              index = (index + 1) % photos.length;
+              img.src = photos[index];
             });
           }
         } else {
-          image.textContent = "💜";
+          imageBox.textContent = "💜";
         }
 
         const info = document.createElement("div");
         info.className = "product-info";
-
         const category = document.createElement("div");
         category.className = "product-category";
         category.textContent = product.category;
-
         const name = document.createElement("h3");
         name.textContent = product.name;
-
         const price = document.createElement("div");
         price.className = "product-price";
-        if (Number.isFinite(product.price)) {
-          if (Number.isFinite(product.originalPrice) && product.originalPrice > product.price) {
-            price.innerHTML = '<span style="text-decoration:line-through;color:#999;font-weight:400;margin-right:7px;">' +
-              formatNPR(product.originalPrice) + '</span><span style="color:#7654c8;">' +
-              formatNPR(product.price) + '</span>';
-          } else {
-            price.textContent = formatNPR(product.price);
-          }
+        if (product.originalPrice && product.originalPrice > product.price) {
+          price.innerHTML = '<span style="text-decoration:line-through;color:#999;font-weight:400;margin-right:7px"></span><span style="color:#7654c8"></span>';
+          price.children[0].textContent = formatNPR(product.originalPrice);
+          price.children[1].textContent = formatNPR(product.price);
         } else {
-          price.textContent = "Check current price";
+          price.textContent = formatNPR(product.price);
         }
 
+        info.append(category, name);
+        if (product.description) {
+          const desc = document.createElement("p");
+          desc.textContent = product.description;
+          desc.style.cssText = "font-size:12px;color:#777184;margin-top:5px";
+          info.appendChild(desc);
+        }
         if (Array.isArray(product.colors) && product.colors.length) {
-          const colourRow = document.createElement("div");
-          colourRow.className = "product-colours";
-          const colourLabel = document.createElement("span");
-          colourLabel.textContent = "Colour:";
-          colourRow.appendChild(colourLabel);
-          product.colors.forEach(colour => {
-            const choice = document.createElement("button");
-            choice.type = "button";
-            choice.className = "colour-choice" +
-              (product.selectedColor === colour ? " active" : "");
-            choice.textContent = colour;
-            choice.setAttribute("aria-pressed", product.selectedColor === colour ? "true" : "false");
-            choice.addEventListener("click", () => {
-              product.selectedColor = colour;
-              colourRow.querySelectorAll("button").forEach(button => {
-                const active = button.textContent === colour;
-                button.classList.toggle("active", active);
-                button.setAttribute("aria-pressed", active ? "true" : "false");
-              });
+          const row = document.createElement("div");
+          row.className = "product-colours";
+          const label = document.createElement("span");
+          label.textContent = "Colour:";
+          row.appendChild(label);
+          product.colors.forEach(color => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "colour-choice" + (product.selectedColor === color ? " active" : "");
+            btn.textContent = color;
+            btn.addEventListener("click", () => {
+              product.selectedColor = color;
+              row.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.textContent === color));
             });
-            colourRow.appendChild(choice);
+            row.appendChild(btn);
           });
-          info.appendChild(colourRow);
+          info.appendChild(row);
         }
-
+        info.appendChild(price);
         const link = document.createElement("a");
         link.className = "shop-button";
         link.href = product.link;
-        link.textContent = "View Product ↗";
         link.target = "_blank";
         link.rel = "sponsored nofollow noopener";
-
-        info.append(category, name, price, link);
-        card.append(image, info);
+        link.textContent = "View Product ↗";
+        info.appendChild(link);
+        card.append(imageBox, info);
         productGrid.appendChild(card);
       });
     }
-
-
-    // ==========================================
-    // 6. SEARCH
-    // ==========================================
 
     searchInput.addEventListener("input", () => {
       renderCategories(searchInput.value);
       renderProducts();
     });
 
-
-    // ==========================================
-    // 7. MOBILE MENU
-    // ==========================================
-
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
-
     menuButton.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", isOpen);
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
     });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
-    });
-
-
-    // Initial page display
     renderCategories();
     renderProducts();
   </script>
