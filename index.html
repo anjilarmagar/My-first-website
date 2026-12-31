@@ -652,15 +652,15 @@
     "https://ultima.com.np/_next/image?q=75&url=https%3A%2F%2Fapi.ultima.com.np%2Fmodules%2Ffiles%2F113022081220251m0qcK.png&w=3840"
   ],
   link: "https://s.daraz.com.np/s.ZHSs7?cc"
-}
+},
 {
   name: "One Step Hair Brush And Dryer",
   description: "1000W Hair Volumizer, Styler, Straightener and Curler Comb",
-  category: "Beauty",
+  category: "Beauty & Skincare",
   originalPrice: 1375,
   price: 865,
-  image: "images/one-step-hair-brush.jpg",
-  affiliateLink: "https://s.daraz.com.np/s.ZHlGZ?cc"
+  image: "",
+  link: "https://s.daraz.com.np/s.ZHlGZ?cc"
 }
     
     ];
@@ -802,9 +802,17 @@
 
         const price = document.createElement("div");
         price.className = "product-price";
-        price.textContent = Number.isFinite(product.price)
-          ? formatNPR(product.price)
-          : "Check current price";
+        if (Number.isFinite(product.price)) {
+          if (Number.isFinite(product.originalPrice) && product.originalPrice > product.price) {
+            price.innerHTML = '<span style="text-decoration:line-through;color:#999;font-weight:400;margin-right:7px;">' +
+              formatNPR(product.originalPrice) + '</span><span style="color:#7654c8;">' +
+              formatNPR(product.price) + '</span>';
+          } else {
+            price.textContent = formatNPR(product.price);
+          }
+        } else {
+          price.textContent = "Check current price";
+        }
 
         if (Array.isArray(product.colors) && product.colors.length) {
           const colourRow = document.createElement("div");
