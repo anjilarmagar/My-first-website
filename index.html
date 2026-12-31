@@ -510,8 +510,8 @@
     <section class="product-area" id="products">
       <div class="section">
         <div class="section-heading">
-          <h2>Our Latest Picks ✨</h2>
-          <p>Handpicked discoveries worth exploring.</p>
+          <h2 id="productHeading">Our Latest Picks ✨</h2>
+          <p id="productSubheading">Handpicked discoveries worth exploring.</p>
         </div>
 
         <div class="product-grid" id="productGrid">
@@ -695,10 +695,12 @@
         card.className = "category-card" +
           (selectedCategory === category.name ? " active" : "");
 
+        const itemCount = products.filter(product => product.category === category.name).length;
         card.innerHTML = `
           <span class="category-icon">${category.icon}</span>
           <h3>${category.name}</h3>
           <p>${category.description}</p>
+          <small style="display:block;margin-top:7px;color:#7654c8;font-weight:600;">${itemCount} product${itemCount === 1 ? "" : "s"}</small>
         `;
 
         card.addEventListener("click", () => {
@@ -708,6 +710,7 @@
 
           renderCategories(searchInput.value);
           renderProducts();
+          document.getElementById("products").scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         categoryGrid.appendChild(card);
@@ -729,6 +732,10 @@
 
     function renderProducts() {
       productGrid.innerHTML = "";
+      const heading = document.getElementById("productHeading");
+      const subheading = document.getElementById("productSubheading");
+      heading.textContent = selectedCategory === "All" ? "Our Latest Picks ✨" : selectedCategory + " Picks ✨";
+      subheading.textContent = selectedCategory === "All" ? "Handpicked discoveries worth exploring." : "Products in this category.";
 
       const visibleProducts = products.filter(product => {
         const matchesCategory = selectedCategory === "All" ||
