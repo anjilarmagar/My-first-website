@@ -1,0 +1,21 @@
+{
+  "id": "/Sajilo-Shopping-/",
+  "name": "Sajilo Shopping",
+  "short_name": "Sajilo",
+  "description": "Discover lovely finds, useful products and everyday favourites.",
+  "lang": "en",
+  "start_url": "/Sajilo-Shopping-/",
+  "scope": "/Sajilo-Shopping-/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7ff",
+  "theme_color": "#7654c8",
+  "icons": [
+    {
+      "src": "/Sajilo-Shopping-/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
