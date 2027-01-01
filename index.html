@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7654c8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/Sajilo-Shopping-/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/Sajilo-Shopping-/icon.svg">
+  <link rel="apple-touch-icon" href="/Sajilo-Shopping-/icon.svg">
   <meta name="google-site-verification" content="ENz4C829ELK6o0I5CJ4kRcc-5NfIzvhby-RHynCKzqA" />
 
   <title>Sajilo Shopping | Discover Your Next Favourite</title>
@@ -458,6 +464,8 @@
       <!-- Brand name: Sajilo Shopping -->
       <a class="logo" href="#" id="brandLogo">Sajilo Shopping ✦</a>
 
+      <button id="installButton" class="menu-button" type="button" hidden style="display:none">⬇ Install App</button>
+
       <button class="menu-button" id="menuButton"
         aria-label="Toggle navigation" aria-expanded="false">
         ☰ Menu
@@ -549,6 +557,35 @@
     "use strict";
 
     const BRAND_NAME = "Sajilo Shopping";
+
+    // Install prompt for supported browsers (such as Chrome on Android).
+    let deferredInstallPrompt = null;
+    const installButton = document.getElementById("installButton");
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.hidden = false;
+      installButton.style.display = "block";
+    });
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installButton.hidden = true;
+      installButton.style.display = "none";
+    });
+    window.addEventListener("appinstalled", () => {
+      installButton.hidden = true;
+      installButton.style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/Sajilo-Shopping-/service-worker.js", { scope: "/Sajilo-Shopping-/" })
+          .catch(error => console.error("App setup could not start:", error));
+      });
+    }
     document.title = BRAND_NAME + " | Discover Your Next Favourite";
     document.getElementById("brandLogo").textContent = BRAND_NAME + " ✦";
     document.getElementById("footerLogo").textContent = BRAND_NAME + " ✦";
